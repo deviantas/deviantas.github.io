@@ -10,7 +10,7 @@ import struct
 
 REPO = "https://github.com/Strebulaev-Sergey-JR/Deviant"
 APK = REPO + "/releases/latest/download/Deviant.apk"
-SITE = "https://strebulaev-sergey-jr.github.io/Deviant/"
+SITE = "https://deviantas.github.io/"
 ROOT = pathlib.Path(__file__).parent
 # The languages of the app: code, its own name.
 LANGUAGES = list(json.loads((ROOT / "i18n" / "languages.json").read_text(encoding="utf-8")).items())
