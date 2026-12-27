@@ -84,8 +84,9 @@ a.phone:hover{border-color:var(--accent)}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:24px}
 .cards>div{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.cards svg{width:26px;height:26px;color:var(--accent);margin-bottom:18px}
-.cards p{margin-top:8px;color:var(--muted);font-size:15px}
+.cards h3{display:flex;align-items:center;gap:12px}
+.cards svg{width:26px;height:26px;color:var(--accent)}
+.cards p{margin-top:14px;color:var(--muted);font-size:15px}
 
 .band{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-top:72px;padding:40px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
 .band .small{margin-top:8px;max-width:44em}
@@ -162,7 +163,7 @@ footer{border-top:1px solid var(--line);background:#0c1017;padding-block:48px ca
 @media(max-width:560px){
   .actions{flex-direction:column;align-items:stretch}
   .art{gap:12px}
-  .phone{--rim:24px;--strip:15px;padding:5px}
+  .phone{--rim:26px;--strip:22px;padding:5px}
   .phone::before{border-radius:18px 18px 0 0;background-size:100% 100%}
   .phone img{border-radius:0 0 18px 18px}
   .phone.wide::before{border-radius:18px 0 0 18px}

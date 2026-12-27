@@ -4,6 +4,7 @@ and the rest under /<language>/.
 Run it in this branch after changing a text or the layout: python3 build.py
 """
 
+import hashlib
 import json
 import pathlib
 import struct
@@ -51,6 +52,10 @@ def size(path):
             high, wide = struct.unpack(">HH", data[at + 5:at + 9])
             return wide, high
         at += 2 + length
+
+
+def stamp(file):
+    return f"{file}?v={hashlib.sha256((ROOT / file).read_bytes()).hexdigest()[:8]}"
 
 
 def page(code, name, t):
@@ -111,7 +116,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
                 f'<div class="art">{art}</div></section>')
 
     if not name:
-        cards = "".join(f'<div>{ICONS[icon]}<h3>{t[f"f{i}_t"]}</h3><p>{t[f"f{i}_p"]}</p></div>'
+        cards = "".join(f'<div><h3>{ICONS[icon]}<span>{t[f"f{i}_t"]}</span></h3><p>{t[f"f{i}_p"]}</p></div>'
                         for i, icon in ((2, "pad"), (4, "shop"), (5, "globe")))
         main = f"""<section class="hero">
 <div class="intro">
@@ -180,7 +185,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 <meta property="og:url" content="{address(code, name)}">
 <meta property="og:image" content="{SITE}shots/gameplay.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{ld}<link rel="stylesheet" href="{up}style.css">
+{ld}<link rel="stylesheet" href="{up}{stamp("style.css")}">
 </head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
@@ -209,7 +214,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
     </div>
   </div>
 </footer>
-<script src="{up}site.js" defer></script>
+<script src="{up}{stamp("site.js")}" defer></script>
 </body>
 </html>
 """
