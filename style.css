@@ -61,10 +61,17 @@ main{padding-block:0 96px;min-height:60vh}
 .hero .small{margin-top:20px}
 figcaption{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.5}
 
-.phone{display:block;background:#05070b;border:1px solid #3a455c;line-height:0;box-shadow:0 24px 48px -24px rgba(0,0,0,.8)}
-.phone.tall{padding:6px;border-radius:20px}
-.phone.wide{padding:7px;border-radius:20px}
-.phone img{border-radius:13px}
+/* A phone drawn around a picture: a metal rim, a dark bezel, a key on its side and a strip with the camera,
+   which stands beside the picture and covers none of it. */
+.phone{--rim:32px;--strip:22px;position:relative;display:block;line-height:0;padding:8px;background:#06080c;border:1px solid #56627a;border-radius:var(--rim);box-shadow:0 0 0 3px #222a39,0 0 0 4px #414c62,0 28px 50px -22px rgba(0,0,0,.85);margin:4px}
+.phone::before{content:"";display:block;height:var(--strip);border-radius:24px 24px 0 0;background:radial-gradient(circle,#000 0 4px,#2a3347 4.5px 5.5px,transparent 6px) center/100% 100% no-repeat,#131b2b}
+.phone img{border-radius:0 0 24px 24px}
+.phone::after{content:"";position:absolute;background:#414c62}
+.phone.tall::after{right:-8px;top:22%;width:3px;height:13%;border-radius:0 3px 3px 0}
+.phone.wide{display:flex}
+.phone.wide::before{flex:none;width:var(--strip);height:auto;border-radius:24px 0 0 24px;background-color:#07090d}
+.phone.wide img{flex:1;min-width:0;border-radius:0 24px 24px 0}
+.phone.wide::after{top:-8px;left:64%;height:3px;width:12%;border-radius:3px 3px 0 0}
 a.phone{cursor:zoom-in;transition:border-color .15s}
 a.phone:hover{border-color:var(--accent)}
 
@@ -155,9 +162,10 @@ footer{border-top:1px solid var(--line);background:#0c1017;padding-block:48px ca
 @media(max-width:560px){
   .actions{flex-direction:column;align-items:stretch}
   .art{gap:12px}
-  .phone.tall{padding:4px;border-radius:14px}
-  .phone.tall img{border-radius:9px}
-  .phone.wide{padding:5px;border-radius:14px}
-  .phone.wide img{border-radius:9px}
+  .phone{--rim:24px;--strip:15px;padding:5px}
+  .phone::before{border-radius:18px 18px 0 0;background-size:100% 100%}
+  .phone img{border-radius:0 0 18px 18px}
+  .phone.wide::before{border-radius:18px 0 0 18px}
+  .phone.wide img{border-radius:0 18px 18px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
