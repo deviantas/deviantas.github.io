@@ -23,9 +23,7 @@
  "cap_library": "라이브러리",
  "cap_game": "게임 페이지",
  "cap_store": "상점 선택",
- "cap_presets": "준비된 설정",
- "cap_settings": "게임 설정",
- "cap_lang": "언어",
+ "cap_settings": "앱 설정",
  "steps_t": "세 단계로 플레이",
  "s1_t": "설치",
  "s1_p": "앱 파일을 내려받아 열고 설치를 허용하세요.",
@@ -59,5 +57,6 @@
  "close": "닫기",
  "skip": "본문으로",
  "foot_pages": "페이지",
- "foot_project": "프로젝트"
+ "foot_project": "프로젝트",
+ "cap_editor": "버튼 배치"
 }

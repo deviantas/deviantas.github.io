@@ -29,6 +29,7 @@ ICONS = {
     "close": icon('<path class="shut" d="M6 6l12 12M18 6 6 18"/>'),
     "globe": icon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3Z"/>'),
     "pad": icon('<rect x="2" y="7" width="20" height="11" rx="5.500"/><path d="M7 10.500v4M5 12.500h4M15.500 11.500h.010M18 13.500h.010"/>'),
+    "tune": icon('<path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/>'),
     "shop": icon('<path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/>'),
 }
 
@@ -43,6 +44,11 @@ def address(code, name=""):
 
 def size(path):
     data = (ROOT / "shots" / path).read_bytes()
+    if path.endswith(".webp"):
+        if data[12:16] == b"VP8X":
+            return tuple(int.from_bytes(data[at:at + 3], "little") + 1 for at in (24, 27))
+        assert data[12:16] == b"VP8 ", path
+        return tuple(value & 0x3FFF for value in struct.unpack("<HH", data[26:30]))
     if path.endswith(".png"):
         return struct.unpack(">II", data[16:24])
     at = 2
@@ -71,6 +77,10 @@ def page(code, name, t):
         if zoom:
             return f'<a class="phone {kind}" href="{up}shots/{file}" data-zoom>{inside}</a>'
         return f'<div class="phone {kind}">{inside}</div>'
+
+    def screen(leaf):
+        # The Russian page has the owner's own picture of a game starting.
+        return "starting.jpg" if leaf == "start" and code == "ru" else f"{code}/{leaf}.webp"
 
     def figure(file, key):
         return f'<figure>{shot(file, t[key], zoom=True)}<figcaption>{t[key]}</figcaption></figure>'
@@ -117,7 +127,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 
     if not name:
         cards = "".join(f'<div><h3>{ICONS[icon]}<span>{t[f"f{i}_t"]}</span></h3><p>{t[f"f{i}_p"]}</p></div>'
-                        for i, icon in ((2, "pad"), (4, "shop")))
+                        for i, icon in ((3, "tune"), (4, "shop")))
         main = f"""<section class="hero">
 <div class="intro">
   <h1>{t["h1a"]} {t["h1b"]}</h1>
@@ -127,24 +137,24 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 </div>
 <figure>{shot("gameplay.jpg", t["alt_game"], True)}<figcaption>{t["alt_game"]}</figcaption></figure>
 </section>
-{row(1, shot("library.png", t["cap_library"]) + shot("game.png", t["cap_game"]))}
-{row(3, shot("launch-settings.png", t["cap_settings"]) + shot("presets.png", t["cap_presets"]), True)}
+{row(1, shot(screen("library"), t["cap_library"]) + shot(screen("game"), t["cap_game"]))}
+{row(2, shot(screen("editor"), t["cap_editor"]), True)}
 <section class="cards">{cards}</section>
 {band()}"""
     elif name == "screens":
-        phones = "".join(figure(file, key) for file, key in [
-            ("library.png", "cap_library"), ("game.png", "cap_game"), ("launch-settings.png", "cap_settings"),
-            ("presets.png", "cap_presets"), ("stores.png", "cap_store"), ("languages.png", "cap_lang")])
+        phones = "".join(figure(screen(leaf), key) for leaf, key in [
+            ("stores", "cap_store"), ("library", "cap_library"), ("game", "cap_game"), ("settings", "cap_settings")])
         main = f"""<div class="title"><h1>{t["nav_screens"]}</h1><p>{t["gallery_note"]}</p></div>
-<div class="landscape">{figure("gameplay.jpg", "alt_game")}{figure("starting.jpg", "cap_start")}</div>
+<div class="lead-shot">{figure("gameplay.jpg", "alt_game")}</div>
 <div class="grid">{phones}</div>
+<div class="landscape">{figure(screen("start"), "cap_start")}{figure(screen("editor"), "cap_editor")}</div>
 <dialog class="viewer" aria-label="{t["nav_screens"]}"><button type="button" aria-label="{t["close"]}">{ICONS["close"]}</button><img alt=""></dialog>"""
     elif name == "guide":
         steps = "".join(
             f'<li><span class="num">{i}</span><div><h2>{t[f"s{i}_t"]}</h2><p>{t[f"s{i}_p"]}</p>{extra}</div>{art}</li>' for i, extra, art in [
                 (1, f'<div class="actions">{download}</div>', ""),
-                (2, "", shot("stores.png", t["cap_store"])),
-                (3, "", shot("game.png", t["cap_game"]))])
+                (2, "", shot(screen("stores"), t["cap_store"])),
+                (3, "", shot(screen("game"), t["cap_game"]))])
         main = f"""<div class="title"><h1>{t["steps_t"]}</h1><p>{t["note_early"]}</p></div>
 <ol class="steps">{steps}</ol>
 <p><a class="button secondary" href="{REPO}/blob/main/docs/guide.md"><span>{t["docs"]}</span></a></p>"""

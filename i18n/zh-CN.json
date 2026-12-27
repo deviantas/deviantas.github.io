@@ -23,9 +23,7 @@
  "cap_library": "游戏库",
  "cap_game": "游戏页面",
  "cap_store": "选择商店",
- "cap_presets": "现成设置",
- "cap_settings": "游戏设置",
- "cap_lang": "语言",
+ "cap_settings": "应用设置",
  "steps_t": "三步开玩",
  "s1_t": "安装",
  "s1_p": "下载应用文件，打开并允许安装。",
@@ -59,5 +57,6 @@
  "close": "关闭",
  "skip": "跳到正文",
  "foot_pages": "页面",
- "foot_project": "项目"
+ "foot_project": "项目",
+ "cap_editor": "摆放按键"
 }

@@ -18,14 +18,12 @@
  "f4_t": "The stores are inside",
  "f4_p": "The Steam store, friends, chat and voice calls, and the GOG and Epic websites. In Steam games your progress and achievements are saved to your account.",
  "alt_game": "Hollow Knight: Silksong on an Android phone, with buttons on the screen",
- "gallery_note": "The game pictures are from a real phone. The app screens show example games.",
+ "gallery_note": "The gameplay picture is from a real phone. The app screens show example games.",
  "cap_start": "A game starting",
  "cap_library": "Library",
  "cap_game": "Game page",
  "cap_store": "Choice of a store",
- "cap_presets": "Ready-made settings",
- "cap_settings": "Game settings",
- "cap_lang": "Languages",
+ "cap_settings": "App settings",
  "steps_t": "Three steps to play",
  "s1_t": "Install",
  "s1_p": "Download the app file, open it and allow the installation.",
@@ -59,5 +57,6 @@
  "close": "Close",
  "skip": "Skip to content",
  "foot_pages": "Pages",
- "foot_project": "Project"
+ "foot_project": "Project",
+ "cap_editor": "Placing the buttons"
 }

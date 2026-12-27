@@ -18,14 +18,12 @@
  "f4_t": "Mağazalar içeride",
  "f4_p": "Steam mağazası, arkadaşlar, sohbet ve aramalar ile GOG ve Epic siteleri. Steam oyunlarında ilerlemen ve başarımların hesabında saklanır.",
  "alt_game": "Android telefonda, ekrandaki düğmelerle Hollow Knight: Silksong",
- "gallery_note": "Oyun görüntüleri gerçek bir telefondan. Uygulama ekranlarında örnek oyunlar var.",
+ "gallery_note": "Oyun görüntüsü gerçek bir telefondan. Uygulama ekranlarında örnek oyunlar var.",
  "cap_start": "Bir oyun açılıyor",
  "cap_library": "Kütüphane",
  "cap_game": "Oyun sayfası",
  "cap_store": "Mağaza seçimi",
- "cap_presets": "Hazır ayarlar",
- "cap_settings": "Oyun ayarları",
- "cap_lang": "Diller",
+ "cap_settings": "Uygulama ayarları",
  "steps_t": "Üç adımda oyna",
  "s1_t": "Kur",
  "s1_p": "Uygulama dosyasını indir, aç ve kuruluma izin ver.",
@@ -59,5 +57,6 @@
  "close": "Kapat",
  "skip": "İçeriğe geç",
  "foot_pages": "Sayfalar",
- "foot_project": "Proje"
+ "foot_project": "Proje",
+ "cap_editor": "Düğmeleri yerleştirme"
 }
