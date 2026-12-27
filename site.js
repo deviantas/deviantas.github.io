@@ -7,12 +7,13 @@
     document.body.classList.toggle('menu-open', open);
     behind.forEach(function (part) { part.inert = open; });
   }
-  burger.addEventListener('click', function () { menu(burger.getAttribute('aria-expanded') !== 'true'); });
+  var lang = document.querySelector('.lang');
+  burger.addEventListener('click', function () { lang.open = false; menu(burger.getAttribute('aria-expanded') !== 'true'); });
+  lang.addEventListener('toggle', function () { if (lang.open) menu(false); });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   matchMedia('(min-width: 881px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
   addEventListener('pageshow', function (e) { if (e.persisted) menu(false); });
 
-  var lang = document.querySelector('.lang');
   document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

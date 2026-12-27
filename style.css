@@ -46,9 +46,9 @@ header .brand{margin-right:20px}
 .lang summary svg{width:18px;height:18px}
 .lang summary:hover{background:var(--surface)}
 .lang div{position:absolute;right:0;top:48px;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:280px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 16px 40px rgba(0,0,0,.5)}
-.lang div a,.tongues a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:var(--text);font-size:14px;text-decoration:none}
+.lang div a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:var(--text);font-size:14px;text-decoration:none}
 .lang div a:hover{background:var(--raised)}
-.lang a[aria-current],.tongues a[aria-current]{color:var(--accent);background:var(--raised);font-weight:700}
+.lang a[aria-current]{color:var(--accent);background:var(--raised);font-weight:700}
 .burger,.drawer{display:none}
 
 main{padding-block:0 96px;min-height:60vh}
@@ -113,7 +113,14 @@ footer{border-top:1px solid var(--line);background:#0c1017;padding-block:48px ca
 .columns .brand{color:var(--text)}
 
 @media(max-width:880px){
-  .bar,.lang,.small-button{display:none}
+  .bar,.small-button{display:none}
+  .lang{position:static}
+  .lang summary{justify-content:center;width:44px;height:44px;padding:0;background:var(--surface)}
+  .lang summary span{display:none}
+  .lang summary svg{width:22px;height:22px}
+  .lang[open] summary{border-color:var(--accent)}
+  .lang div{position:fixed;top:calc(var(--head) + 8px);right:20px;width:min(300px,calc(100vw - 40px));max-height:calc(100dvh - var(--head) - 24px);overflow-y:auto}
+  .lang div a{min-height:44px}
   header .brand{margin-right:auto}
   .js .burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer}
   .burger svg{width:22px;height:22px;grid-area:1/1}
@@ -125,9 +132,6 @@ footer{border-top:1px solid var(--line);background:#0c1017;padding-block:48px ca
   .no-js header .wrap{height:auto;flex-wrap:wrap}
   .drawer nav a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);color:var(--text);font-size:19px;font-weight:700;text-decoration:none}
   .drawer nav a[aria-current]{color:var(--accent)}
-  .drawer .label{margin-bottom:-12px}
-  .tongues{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .tongues a{min-height:44px;border:1px solid var(--line)}
   .drawer .button{flex:none;margin-top:auto}
   .hero,.row,.row.flip{grid-template-columns:minmax(0,1fr);gap:32px}
   .hero{padding-block:40px 24px}

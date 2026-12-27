@@ -195,8 +195,6 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 </header>
 <div class="drawer" id="drawer">
   <nav aria-label="{t["menu"]}">{pages}<a href="{REPO}">GitHub</a></nav>
-  <p class="label">{t["language"]}</p>
-  <div class="tongues">{languages}</div>
   {download}
 </div>
 <main class="wrap" id="main">
