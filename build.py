@@ -117,7 +117,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 
     if not name:
         cards = "".join(f'<div><h3>{ICONS[icon]}<span>{t[f"f{i}_t"]}</span></h3><p>{t[f"f{i}_p"]}</p></div>'
-                        for i, icon in ((2, "pad"), (4, "shop"), (5, "globe")))
+                        for i, icon in ((2, "pad"), (4, "shop")))
         main = f"""<section class="hero">
 <div class="intro">
   <h1>{t["h1a"]} {t["h1b"]}</h1>
