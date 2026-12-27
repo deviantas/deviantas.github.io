@@ -75,7 +75,7 @@ def page(code, name, t):
     def figure(file, key):
         return f'<figure>{shot(file, t[key], zoom=True)}<figcaption>{t[key]}</figcaption></figure>'
 
-    faq = [(t[f"q{i}"], t[f"a{i}"]) for i in range(1, 8)]
+    faq = [(t[f"q{i}"], t[f"a{i}"]) for i in range(1, 7)]
     title = f'{t[PAGES[name]]} · Deviant' if name else t["title"]
     data = []
     if not name:
@@ -109,7 +109,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 
     def band():
         return f"""<section class="band"><div><h2>{t["h1a"]} {t["h1b"]}</h2><p class="small">{t["note_early"]}</p></div>
-<div class="actions">{download}{github}</div></section>"""
+<div class="actions">{download}</div></section>"""
 
     def row(n, art, flip=False):
         return (f'<section class="row{" flip" if flip else ""}"><div class="words"><h2>{t[f"f{n}_t"]}</h2><p>{t[f"f{n}_p"]}</p></div>'
@@ -192,14 +192,14 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 <header>
   <div class="wrap">
     <a class="brand" href="{home or './'}"><img src="{up}icon.svg" alt="" width="20" height="26">Deviant</a>
-    <nav class="bar" aria-label="{t["foot_pages"]}">{bar}<a href="{REPO}">GitHub</a></nav>
+    <nav class="bar" aria-label="{t["foot_pages"]}">{bar}</nav>
     <details class="lang"><summary aria-label="{t["language"]}: {current}">{ICONS["globe"]}<span>{current}</span></summary><div>{languages}</div></details>
-    <a class="button primary small-button" href="{APK}">{ICONS["download"]}<span>APK</span></a>
+    <a class="button primary small-button" href="{APK}">{ICONS["download"]}<span>{t["download"]}</span></a>
     <button type="button" class="burger" aria-expanded="false" aria-controls="drawer" aria-label="{t["menu"]}">{ICONS["menu"]}{ICONS["close"]}</button>
   </div>
 </header>
 <div class="drawer" id="drawer">
-  <nav aria-label="{t["menu"]}">{pages}<a href="{REPO}">GitHub</a></nav>
+  <nav aria-label="{t["menu"]}">{pages}</nav>
   {download}
 </div>
 <main class="wrap" id="main">
@@ -210,7 +210,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
     <div class="columns">
       <div><a class="brand" href="{home or './'}"><img src="{up}icon.svg" alt="" width="20" height="26">Deviant</a><p class="small">{t["trademarks"]}</p></div>
       <nav aria-label="{t["foot_pages"]}"><p class="label">{t["foot_pages"]}</p>{pages}</nav>
-      <nav aria-label="{t["foot_project"]}"><p class="label">{t["foot_project"]}</p><a href="{REPO}">{t["source"]}</a><a href="{REPO}/blob/main/docs/faq.md">{t["docs"]}</a><a href="{REPO}/issues">{t["report"]}</a><a href="{REPO}/blob/main/PRIVACY.md">{t["privacy"]}</a><a href="{REPO}/blob/main/LICENSE">GNU GPL 3.0</a></nav>
+      <nav aria-label="{t["foot_project"]}"><p class="label">{t["foot_project"]}</p><a href="{REPO}">{t["source"]}</a><a href="{REPO}/blob/main/docs/faq.md">{t["docs"]}</a><a href="{REPO}/issues">{t["report"]}</a><a href="{REPO}/blob/main/PRIVACY.md">{t["privacy"]}</a></nav>
     </div>
   </div>
 </footer>
