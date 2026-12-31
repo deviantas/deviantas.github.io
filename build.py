@@ -183,7 +183,6 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
         answers = "".join(f"<section><h2>{q}</h2><p>{a}</p></section>" for q, a in faq)
         main = f"""<div class="title"><h1>{t["nav_faq"]}</h1></div>
 <div class="answers">{answers}</div>
-<aside><h2>{t["warn_t"]}</h2><p>{t["warn_p"]}</p></aside>
 <p><a class="button secondary" href="{REPO}/issues"><span>{t["report"]}</span></a></p>"""
 
     pages = "".join(
