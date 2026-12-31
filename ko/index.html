@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>document.documentElement.className='js'</script>
 <title>Deviant — PC 없이 안드로이드 휴대폰에서 Steam·GOG·Epic 게임</title>
-<meta name="description" content="무료 안드로이드 앱: Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 휴대폰에서 직접 실행합니다. 컴퓨터가 필요 없습니다. 초기 버전.">
+<meta name="description" content="무료 안드로이드 앱: Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 휴대폰에서 직접 실행합니다. 컴퓨터가 필요 없습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://deviantas.github.io/ko/">
 <link rel="alternate" hreflang="en" href="https://deviantas.github.io/">
 <link rel="alternate" hreflang="ru" href="https://deviantas.github.io/ru/">
@@ -20,7 +21,9 @@
 <link rel="alternate" hreflang="ja" href="https://deviantas.github.io/ja/">
 <link rel="alternate" hreflang="ko" href="https://deviantas.github.io/ko/">
 <link rel="alternate" hreflang="x-default" href="https://deviantas.github.io/">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0f131b">
@@ -28,11 +31,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deviant">
 <meta property="og:title" content="Deviant — PC 없이 안드로이드 휴대폰에서 Steam·GOG·Epic 게임">
-<meta property="og:description" content="무료 안드로이드 앱: Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 휴대폰에서 직접 실행합니다. 컴퓨터가 필요 없습니다. 초기 버전.">
+<meta property="og:description" content="무료 안드로이드 앱: Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 휴대폰에서 직접 실행합니다. 컴퓨터가 필요 없습니다.">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://deviantas.github.io/ko/">
 <meta property="og:image" content="https://deviantas.github.io/shots/gameplay.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="576">
+<meta property="og:image:alt" content="화면 버튼과 함께 안드로이드 휴대폰에서 실행 중인 Hollow Knight: Silksong">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Deviant", "operatingSystem": "Android 11+", "applicationCategory": "GameApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/Strebulaev-Sergey-JR/Deviant/releases/latest/download/Deviant.apk", "url": "https://deviantas.github.io/ko/", "description": "무료 안드로이드 앱: Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 휴대폰에서 직접 실행합니다. 컴퓨터가 필요 없습니다. 초기 버전.", "inLanguage": "ko", "license": "https://www.gnu.org/licenses/gpl-3.0.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["SoftwareApplication", "MobileApplication"], "name": "Deviant", "operatingSystem": "Android 11+", "applicationCategory": "GameApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/Strebulaev-Sergey-JR/Deviant/releases/latest/download/Deviant.apk", "url": "https://deviantas.github.io/ko/", "description": "무료 안드로이드 앱: Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 휴대폰에서 직접 실행합니다. 컴퓨터가 필요 없습니다.", "inLanguage": "ko", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "image": "https://deviantas.github.io/icon-512.png", "screenshot": ["https://deviantas.github.io/shots/gameplay.jpg", "https://deviantas.github.io/shots/ko/library.webp", "https://deviantas.github.io/shots/ko/game.webp"], "author": {"@type": "Person", "name": "Strebulaev-Sergey-JR", "url": "https://github.com/Strebulaev-Sergey-JR"}, "sameAs": "https://github.com/Strebulaev-Sergey-JR/Deviant"}</script>
 <link rel="stylesheet" href="../style.css?v=dab8ba61">
 </head>
 <body>
@@ -56,14 +63,14 @@
   <h1>PC 게임을, 휴대폰에서.</h1>
   <p class="lead">Deviant는 Steam, GOG, Epic Games Store에서 구매한 게임을 내려받아 안드로이드 휴대폰에서 바로 실행합니다. 컴퓨터가 필요 없습니다.</p>
   <div class="actions"><a class="button primary" href="https://github.com/Strebulaev-Sergey-JR/Deviant/releases/latest/download/Deviant.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>내려받기</span></a><a class="button secondary" href="../ko/guide/"><span>사용 방법</span></a></div>
-  <p class="small">초기 버전이라 아직 많은 게임이 실행되지 않거나 느립니다. 안드로이드 11 이상의 휴대폰이 필요합니다.</p>
+  <p class="small">안드로이드 11 이상의 휴대폰이 필요합니다.</p>
 </div>
-<figure><div class="phone wide"><img src="../shots/gameplay.jpg" width="1280" height="576" alt="화면 버튼과 함께 안드로이드 휴대폰에서 실행 중인 Hollow Knight: Silksong" fetchpriority="high"></div><figcaption>화면 버튼과 함께 안드로이드 휴대폰에서 실행 중인 Hollow Knight: Silksong</figcaption></figure>
+<figure><div class="phone wide"><img src="../shots/gameplay.jpg" width="1280" height="576" alt="Deviant: 화면 버튼과 함께 안드로이드 휴대폰에서 실행 중인 Hollow Knight: Silksong" fetchpriority="high"></div><figcaption>화면 버튼과 함께 안드로이드 휴대폰에서 실행 중인 Hollow Knight: Silksong</figcaption></figure>
 </section>
-<section class="row"><div class="words"><h2>세 상점을 하나의 라이브러리로</h2><p>Steam, GOG, Epic 게임이 나란히 놓이고 출처가 표시됩니다. 다운로드는 일시 정지, 재개, 대기열이 가능합니다.</p></div><div class="art"><div class="phone tall"><img src="../shots/ko/library.webp" width="640" height="1387" alt="라이브러리" loading="lazy" decoding="async"></div><div class="phone tall"><img src="../shots/ko/game.webp" width="640" height="1387" alt="게임 페이지" loading="lazy" decoding="async"></div></div></section>
-<section class="row flip"><div class="words"><h2>휴대폰에 맞춘 조작</h2><p>화면에 그려지는 게임패드 또는 키보드와 마우스. 모든 버튼을 옮길 수 있습니다. 실물 게임패드도 되고, 휴대폰을 기울여 조준할 수도 있습니다.</p></div><div class="art"><div class="phone wide"><img src="../shots/ko/editor.webp" width="1280" height="591" alt="버튼 배치" loading="lazy" decoding="async"></div></div></section>
+<section class="row"><div class="words"><h2>세 상점을 하나의 라이브러리로</h2><p>Steam, GOG, Epic 게임이 나란히 놓이고 출처가 표시됩니다. 다운로드는 일시 정지, 재개, 대기열이 가능합니다.</p></div><div class="art"><div class="phone tall"><img src="../shots/ko/library.webp" width="640" height="1387" alt="Deviant: 라이브러리" loading="lazy" decoding="async"></div><div class="phone tall"><img src="../shots/ko/game.webp" width="640" height="1387" alt="Deviant: 게임 페이지" loading="lazy" decoding="async"></div></div></section>
+<section class="row flip"><div class="words"><h2>휴대폰에 맞춘 조작</h2><p>화면에 그려지는 게임패드 또는 키보드와 마우스. 모든 버튼을 옮길 수 있습니다. 실물 게임패드도 되고, 휴대폰을 기울여 조준할 수도 있습니다.</p></div><div class="art"><div class="phone wide"><img src="../shots/ko/editor.webp" width="1280" height="591" alt="Deviant: 버튼 배치" loading="lazy" decoding="async"></div></div></section>
 <section class="cards"><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></svg><span>게임별 설정</span></h3><p>화면을 더 예쁘게 하거나 게임을 더 부드럽게 만들 수 있습니다. 준비된 설정이 있고 모든 항목이 쉬운 말로 설명됩니다.</p></div><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg><span>상점 내장</span></h3><p>Steam 상점, 친구, 채팅과 통화, GOG와 Epic 웹사이트. Steam 게임의 진행 상황과 도전 과제는 계정에 저장됩니다.</p></div></section>
-<section class="band"><div><h2>PC 게임을, 휴대폰에서.</h2><p class="small">초기 버전이라 아직 많은 게임이 실행되지 않거나 느립니다. 안드로이드 11 이상의 휴대폰이 필요합니다.</p></div>
+<section class="band"><div><h2>PC 게임을, 휴대폰에서.</h2><p class="small">안드로이드 11 이상의 휴대폰이 필요합니다.</p></div>
 <div class="actions"><a class="button primary" href="https://github.com/Strebulaev-Sergey-JR/Deviant/releases/latest/download/Deviant.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>내려받기</span></a></div></section>
 </main>
 <footer>

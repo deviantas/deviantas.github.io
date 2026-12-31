@@ -64,6 +64,13 @@ def stamp(file):
     return f"{file}?v={hashlib.sha256((ROOT / file).read_bytes()).hexdigest()[:8]}"
 
 
+# The language of a page as Open Graph names it.
+LOCALES = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA", "de": "de_DE", "es": "es_ES", "fr": "fr_FR", "pt-BR": "pt_BR",
+           "pl": "pl_PL", "tr": "tr_TR", "zh-CN": "zh_CN", "ja": "ja_JP", "ko": "ko_KR"}
+# The pictures each page shows, for the sitemap.
+PICTURES = {}
+
+
 def page(code, name, t):
     depth = (code != "en") + bool(name)
     up = "../" * depth
@@ -72,8 +79,9 @@ def page(code, name, t):
     def shot(file, alt, eager=False, zoom=False):
         wide, high = size(file)
         kind = "wide" if wide > high else "tall"
+        PICTURES.setdefault(address(code, name), {})[SITE + "shots/" + file] = None
         lazy = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-        inside = f'<img src="{up}shots/{file}" width="{wide}" height="{high}" alt="{alt}"{lazy}>'
+        inside = f'<img src="{up}shots/{file}" width="{wide}" height="{high}" alt="Deviant: {alt}"{lazy}>'
         if zoom:
             return f'<a class="phone {kind}" href="{up}shots/{file}" data-zoom>{inside}</a>'
         return f'<div class="phone {kind}">{inside}</div>'
@@ -86,16 +94,29 @@ def page(code, name, t):
         return f'<figure>{shot(file, t[key], zoom=True)}<figcaption>{t[key]}</figcaption></figure>'
 
     faq = [(t[f"q{i}"], t[f"a{i}"]) for i in range(1, 7)]
-    title = f'{t[PAGES[name]]} · Deviant' if name else t["title"]
+    title = t["title_" + name] if name else t["title"]
+    if "Deviant" not in title:
+        title += " · Deviant"
+    description = t["desc_" + name] if name else t["desc"]
     data = []
     if not name:
-        data = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Deviant", "operatingSystem": "Android 11+",
+        data = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Deviant",
+                 "alternateName": ["Deviantas", "Deviant app"], "url": SITE}] if code == "en" else []
+        data += [{"@context": "https://schema.org", "@type": ["SoftwareApplication", "MobileApplication"], "name": "Deviant", "operatingSystem": "Android 11+",
                  "applicationCategory": "GameApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                  "downloadUrl": APK, "url": address(code), "description": t["desc"], "inLanguage": code,
-                 "license": "https://www.gnu.org/licenses/gpl-3.0.html"}]
+                 "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": True,
+                 "image": SITE + "icon-512.png", "screenshot": [SITE + "shots/gameplay.jpg", SITE + f"shots/{code}/library.webp",
+                                                               SITE + f"shots/{code}/game.webp"],
+                 "author": {"@type": "Person", "name": "Strebulaev-Sergey-JR", "url": "https://github.com/Strebulaev-Sergey-JR"},
+                 "sameAs": REPO}]
     elif name == "faq":
         data = [{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": code,
                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    if name:
+        data.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Deviant", "item": address(code)},
+            {"@type": "ListItem", "position": 2, "name": t[PAGES[name]], "item": address(code, name)}]})
     ld = "".join(f'<script type="application/ld+json">{json.dumps(one, ensure_ascii=False)}</script>\n' for one in data)
     alternates = "".join(f'<link rel="alternate" hreflang="{c}" href="{address(c, name)}">\n' for c, _ in LANGUAGES)
     languages = "".join(
@@ -118,7 +139,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
     github = f'<a class="button secondary" href="{REPO}">{ICONS["github"]}<span>GitHub</span></a>'
 
     def band():
-        return f"""<section class="band"><div><h2>{t["h1a"]} {t["h1b"]}</h2><p class="small">{t["note_early"]}</p></div>
+        return f"""<section class="band"><div><h2>{t["h1a"]} {t["h1b"]}</h2><p class="small">{t["need"]}</p></div>
 <div class="actions">{download}</div></section>"""
 
     def row(n, art, flip=False):
@@ -133,7 +154,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
   <h1>{t["h1a"]} {t["h1b"]}</h1>
   <p class="lead">{t["lead"]}</p>
   <div class="actions">{download}<a class="button secondary" href="{home}guide/"><span>{t["how"]}</span></a></div>
-  <p class="small">{t["note_early"]}</p>
+  <p class="small">{t["need"]}</p>
 </div>
 <figure>{shot("gameplay.jpg", t["alt_game"], True)}<figcaption>{t["alt_game"]}</figcaption></figure>
 </section>
@@ -155,7 +176,7 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
                 (1, f'<div class="actions">{download}</div>', ""),
                 (2, "", shot(screen("stores"), t["cap_store"])),
                 (3, "", shot(screen("game"), t["cap_game"]))])
-        main = f"""<div class="title"><h1>{t["steps_t"]}</h1><p>{t["note_early"]}</p></div>
+        main = f"""<div class="title"><h1>{t["steps_t"]}</h1><p>{t["need"]}</p></div>
 <ol class="steps">{steps}</ol>
 <p><a class="button secondary" href="{REPO}/blob/main/docs/guide.md"><span>{t["docs"]}</span></a></p>"""
     else:
@@ -180,10 +201,13 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>document.documentElement.className='js'</script>
 {redirect}<title>{title}</title>
-<meta name="description" content="{t["desc"]}">
+<meta name="description" content="{description}">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{address(code, name)}">
 {alternates}<link rel="alternate" hreflang="x-default" href="{address("en", name)}">
-<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}favicon.ico" sizes="48x48">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{up}icon-180.png">
 <link rel="preload" href="{up}fonts/manrope-{"cyrillic" if code in ("ru", "uk") else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0f131b">
@@ -191,9 +215,13 @@ if(want&&want!=='en'&&all.indexOf(want)>=0)location.replace(want+'/'+location.ha
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deviant">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{t["desc"]}">
+<meta property="og:description" content="{description}">
+<meta property="og:locale" content="{LOCALES[code]}">
 <meta property="og:url" content="{address(code, name)}">
 <meta property="og:image" content="{SITE}shots/gameplay.jpg">
+<meta property="og:image:width" content="{size("gameplay.jpg")[0]}">
+<meta property="og:image:height" content="{size("gameplay.jpg")[1]}">
+<meta property="og:image:alt" content="{t["alt_game"]}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}<link rel="stylesheet" href="{up}{stamp("style.css")}">
 </head>
@@ -239,6 +267,33 @@ for code, _ in LANGUAGES:
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page(code, name, words), encoding="utf-8")
 
-urls = "".join(f"<url><loc>{address(c, n)}</loc></url>" for c, _ in LANGUAGES for n in PAGES)
+def entry(c, n):
+    links = "".join(f'<xhtml:link rel="alternate" hreflang="{other}" href="{address(other, n)}"/>' for other, _ in LANGUAGES)
+    links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{address("en", n)}"/>'
+    pictures = "".join(f"<image:image><image:loc>{one}</image:loc></image:image>" for one in PICTURES.get(address(c, n), {}))
+    return f"<url><loc>{address(c, n)}</loc>{links}{pictures}</url>\n"
+
+
+urls = "".join(entry(c, n) for c, _ in LANGUAGES for n in PAGES)
 (ROOT / "sitemap.xml").write_text(
-    f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+    'xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+    f'{urls}</urlset>\n', encoding="utf-8")
+
+# The page for an address that leads nowhere: GitHub Pages serves it from any depth, so its links start at the root.
+(ROOT / "404.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found · Deviant</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/{stamp("style.css")}">
+</head>
+<body>
+<main class="wrap"><div class="title"><h1>Page not found</h1><p><a class="button primary" href="/"><span>Deviant: home page</span></a></p></div></main>
+</body>
+</html>
+""", encoding="utf-8")
